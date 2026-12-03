@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {demoApi,similarity,seasonalForecast} from '../web/demo-api.js';
+test('browser demo supports authentication, inventory, ticket lifecycle and retrieval',async()=>{
+ await assert.rejects(demoApi('products'));
+ await assert.rejects(demoApi('auth/login','POST',{username:'demo',password:'wrong'}));
+ await demoApi('auth/login','POST',{username:'demo',password:'operion-demo'});
+ assert.equal((await demoApi('overview')).low_stock,3);
+ assert.equal((await demoApi('forecast/P-101')).forecast.length,7);
+ const before=await demoApi('products');
+ await assert.rejects(demoApi('import','POST',[{sku:'BAD',name:'Bad',stock:-1,minimum:1,price:1}]));
+ assert.deepEqual(await demoApi('products'),before);
+ const {id}=await demoApi('tickets','POST',{title:'Test ticket',department:'Quality',priority:'High'});
+ await demoApi('tickets/'+id,'PATCH',{status:'Done'});
+ assert.equal((await demoApi('tickets'))[0].status,'Done');
+ assert.equal((await demoApi('ask','POST',{question:'остаток ниже минимума'})).sources[0].id,'SOP-01');
+ assert.equal((await demoApi('ask','POST',{question:'квазары ксилофон'})).mode,'abstain');
+ await demoApi('auth/logout','POST');
+ await assert.rejects(demoApi('products'));
+});
+test('transparent browser metrics',()=>{assert.ok(Math.abs(similarity('abc def','abc def')-1)<1e-10);assert.equal(similarity('abc','xyz'),0);assert.equal(seasonalForecast(Array.from({length:28},()=>({units:4}))).mae,0)});

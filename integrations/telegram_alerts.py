@@ -10,7 +10,10 @@ def build_message(products):
 
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('--base-url',default='http://127.0.0.1:8000'); parser.add_argument('--dry-run',action='store_true'); args=parser.parse_args()
-    res=httpx.get(args.base_url+'/api/products',timeout=10); res.raise_for_status(); message=build_message(res.json())
+    with httpx.Client(base_url=args.base_url,timeout=10,headers={'X-Operion-Request':'1'}) as client:
+        login=client.post('/api/auth/login',json={'username':os.getenv('OPERION_USERNAME','demo'),'password':os.getenv('OPERION_PASSWORD','operion-demo')})
+        login.raise_for_status()
+        res=client.get('/api/products'); res.raise_for_status(); message=build_message(res.json())
     if args.dry_run: print(message); return
     token=os.getenv('TELEGRAM_BOT_TOKEN'); chat=os.getenv('TELEGRAM_CHAT_ID')
     if not token or not chat: parser.error('Configure TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID or use --dry-run')

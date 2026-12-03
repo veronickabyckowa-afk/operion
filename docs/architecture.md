@@ -31,3 +31,7 @@ SQLite keeps the setup portable and reproducible. Production migration would req
 ## Decision records
 
 **ADR-01:** Single application instead of microservices for reproducibility and modest scale. **ADR-02:** Offline retrieval by default to reduce cost and avoid secret exposure. **ADR-03:** Time-ordered model evaluation to avoid leakage from future observations. **ADR-04:** Audit events for traceability; not an immutable security log. **ADR-05:** Synthetic vision benchmark only; actual camera imagery needs a separate calibration and evaluation dataset.
+
+## Authentication and browser deployment
+
+The local API requires a signed, expiring HttpOnly SameSite=Strict session cookie and a custom request header on mutations. The server exposes no role model or revocation list. The Pages build swaps only the mode flag and uses the independent browser API adapter; it never contacts the Python backend. Browser login is a UX demonstration, not a security boundary.

@@ -12,11 +12,15 @@ from app.db import init, rows, connect, audit
 from app.analytics import overview, forecast
 from app.knowledge import answer, evaluate
 from app.vision import synthetic_dial, read_dial
+from app.auth import router as auth_router, auth_middleware
 
 @asynccontextmanager
 async def lifespan(app):
     init(); yield
-app=FastAPI(title='Operion',version='1.0.0',lifespan=lifespan,description='Synthetic business operations demo; local use only.')
+app=FastAPI(title='Operion',version='1.1.0',lifespan=lifespan,description='Synthetic business operations demo; local use only.')
+app.middleware('http')(auth_middleware)
+app.include_router(auth_router)
+
 class Ticket(BaseModel):
     title:str=Field(min_length=3,max_length=180)
     department:Literal['Procurement','Quality','Operations','Finance']

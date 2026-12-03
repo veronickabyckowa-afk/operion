@@ -17,3 +17,9 @@
 | QA/requirements/engineering | `docs/`, `tests/`, inspection acceptance rules | Implemented |
 
 The project is a technical demonstrator. Organizing events, team leadership, research publications and commercial experience should be evidenced separately with genuine résumé entries, not simulated in code.
+
+## Release 1.1 additions
+
+- Authentication: `app/auth.py`, signed expiring sessions, request protection and negative tests.
+- Russian-language frontend: `web/index.html`, `web/app.js`.
+- Browser-only interactive demo: `web/demo-api.js`, independent algorithm and API tests. GitHub Pages workflow configured; deployment requires Pages activation and confirmation of a successful run.

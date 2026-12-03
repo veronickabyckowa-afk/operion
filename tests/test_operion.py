@@ -7,7 +7,12 @@ from app.vision import synthetic_dial, read_dial
 @pytest.fixture
 def client(tmp_path,monkeypatch):
     monkeypatch.setenv('OPERION_DB',str(tmp_path/'test.sqlite3'))
-    with TestClient(app) as c: yield c
+    monkeypatch.setenv('OPERION_USERNAME','demo')
+    monkeypatch.setenv('OPERION_PASSWORD','operion-demo')
+    with TestClient(app) as c:
+        c.headers['X-Operion-Request']='1'
+        assert c.post('/api/auth/login',json={'username':'demo','password':'operion-demo'}).status_code==200
+        yield c
 
 def test_overview(client):
     assert client.get('/api/health').json()['status']=='ok'
@@ -59,3 +64,20 @@ def test_inspection(client):
     assert not r['passed'] and r['image']
     assert len(client.get('/api/inspections').json())==7
     assert client.get('/api/audit').json()[0]['action']=='inspection'
+
+def test_authentication(client):
+    assert client.post('/api/auth/logout').status_code==200
+    assert client.get('/api/products').status_code==401
+    assert client.post('/api/auth/login',json={'username':'demo','password':'wrong'}).status_code==401
+    r=client.post('/api/auth/login',json={'username':'demo','password':'operion-demo'})
+    assert r.status_code==200 and 'HttpOnly' in r.headers['set-cookie']
+    assert client.get('/api/auth/session').json()['username']=='demo'
+    assert client.get('/api/products').status_code==200
+
+def test_csrf_header(client):
+    client.headers.pop('X-Operion-Request')
+    assert client.post('/api/tickets',json={'title':'Unauthorized change','department':'Quality','priority':'Low'}).status_code==403
+
+def test_tampered_cookie(client):
+    client.cookies.set('operion_session','9999999999.fake.invalid',domain='testserver.local',path='/')
+    assert client.get('/api/products').status_code==401

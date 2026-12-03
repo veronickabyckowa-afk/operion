@@ -6,6 +6,14 @@ Operion connects inventory, procurement requests, quality inspections, demand fo
 
 [Русская документация](docs/README.ru.md) · [Architecture](docs/architecture.md) · [Requirements](docs/requirements.md) · [Demo script](docs/demo.md) · [Evaluation protocol](docs/evaluation.md) · [Skills matrix](docs/skills.md)
 
+## Interactive browser demo
+
+[Open the GitHub Pages demo](https://veronickabyckowa-afk.github.io/operion/) (available once Pages is enabled and the deployment workflow succeeds).
+
+The Russian-language demo uses an isolated in-memory JavaScript implementation of the REST-shaped interface. Click **Попробовать демо**, or sign in with login `demo` and password `operion-demo`. The credentials are public and do not protect sensitive data. Reloading resets changes. The browser version uses a seasonal naive forecast, canvas pixel segmentation and word-frequency cosine similarity; it does not execute the Python/FastAPI, scikit-learn, OpenCV, SQLite or LLM backend. To demonstrate those modules, run the local server.
+
+[Deployment and authentication guide](docs/deployment.md)
+
 ## Run locally
 
 Python 3.11 or 3.12 recommended. From the repository root:
@@ -18,7 +26,7 @@ pip install -r requirements.txt
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open <http://127.0.0.1:8000>. Interactive OpenAPI documentation: <http://127.0.0.1:8000/docs>. The initial SQLite database is seeded automatically with 6 SKUs, 504 daily sales rows, 4 work orders, 6 inspections and 7 procedures. Data is fictional; the dates are relative to the first run.
+Open <http://127.0.0.1:8000>. Sign in with `demo` / `operion-demo`, or configure `OPERION_USERNAME` and `OPERION_PASSWORD` before starting. Interactive OpenAPI documentation: <http://127.0.0.1:8000/docs>. The initial SQLite database is seeded automatically with 6 SKUs, 504 daily sales rows, 4 work orders, 6 inspections and 7 procedures. Data is fictional; the dates are relative to the first run.
 
 Docker alternative: `docker compose up --build`. Compose binds the published port to localhost. Use `docker compose down` to stop; `docker compose down -v` deletes demo data.
 
@@ -40,6 +48,7 @@ Docker alternative: `docker compose up --build`. Compose binds the published por
 ```bash
 python -m pytest -q
 node --check web/app.js
+npm test
 node integrations/healthcheck.mjs
 python integrations/telegram_alerts.py --dry-run
 ```
@@ -64,4 +73,4 @@ docs/           Requirements, architecture, evaluation and demo guide
 
 ## Scope and limitations
 
-Local demo only: no authentication, role-based access control, HTTPS termination, real ERP database, production deployment or real personal/customer data. The gauge reader is validated only on controlled synthetic images. Forecasts are based on synthetic observations and cannot support real purchasing decisions. Lexical similarity is not factual correctness; human review remains necessary. The n8n and 1C examples require adaptation and execution in their respective runtimes. The Telegram script supports dry-run; a real message requires explicit credentials. This project demonstrates technical patterns, not previous commercial implementations.
+Local server includes a signed session cookie, logout and request protection header. It is a single-account demo, without role-based access control, server-side session revocation, brute-force protection, HTTPS termination, real ERP database or real personal/customer data. Do not expose default credentials on a public backend. The gauge reader is validated only on controlled synthetic images. Forecasts are based on synthetic observations and cannot support real purchasing decisions. Lexical similarity is not factual correctness; human review remains necessary. The n8n and 1C examples require adaptation and execution in their respective runtimes. The Telegram script supports dry-run; a real message requires explicit credentials. This project demonstrates technical patterns, not previous commercial implementations.

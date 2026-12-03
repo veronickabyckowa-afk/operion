@@ -12,6 +12,17 @@ DOCUMENTS=[
  ('SOP-05','AI quality review','Review generated answers for factual correctness, relevance, completeness and source attribution. Route uncertain answers to human review.'),
  ('SOP-06','Access and security','Never include customer data, passwords or API keys in demo datasets or public repositories. External AI calls require explicit configuration.'),
  ('SOP-07','Monthly reporting','The finance department exports inventory and sales reports monthly. Document the reporting period, data source and assumptions.')]
+# Bilingual synthetic procedures: Russian and English terms share the same source ID.
+RU = [
+ 'Если остаток ниже минимума, отдел закупок создаёт приоритетную заявку и проверяет недельный прогноз спроса.',
+ 'Прибор проходит калибровку, если абсолютное отклонение показания от эталона не превышает допуск. Неисправный прибор изолируют.',
+ 'Заявки высокого приоритета рассматривают в течение четырёх рабочих часов. Руководитель назначает ответственного.',
+ 'Импорт ERP требует артикул, название, остаток, минимальный запас и цену. Проверка строк выполняется до транзакции.',
+ 'Оценка ответа ИИ: фактическая точность, релевантность, полнота и источники. Сомнительные ответы передают эксперту.',
+ 'Не публикуйте персональные данные, пароли и API-ключи. Внешний ИИ требует настройки.',
+ 'Финансовый отдел ежемесячно выгружает отчёт по складу и продажам с указанием периода и источника.'
+]
+DOCUMENTS=[(doc_id,title,body+' '+ru) for (doc_id,title,body),ru in zip(DOCUMENTS,RU)]
 vectorizer=TfidfVectorizer(ngram_range=(1,2),stop_words='english')
 matrix=vectorizer.fit_transform([title+' '+body for _,title,body in DOCUMENTS])
 
