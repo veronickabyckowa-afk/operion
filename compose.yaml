@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    ports: ['127.0.0.1:8000:8000']
+    volumes: ['operion-data:/data']
+    environment:
+      OPERION_LLM_KEY: ${OPERION_LLM_KEY:-}
+      OPERION_LLM_URL: ${OPERION_LLM_URL:-https://api.openai.com/v1/chat/completions}
+      OPERION_LLM_MODEL: ${OPERION_LLM_MODEL:-gpt-4o-mini}
+volumes:
+  operion-data:
