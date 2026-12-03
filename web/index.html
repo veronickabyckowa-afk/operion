@@ -1,3 +1,71 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Operion | Рабочее пространство</title><link rel="stylesheet" href="style.css"></head><body class="signed-out"><section id="login" class="login"><div class="login-box"><div class="brand"><span class="mark">O</span> operion</div><p class="eyebrow">Рабочее пространство</p><h1>Вход в систему</h1><p class="muted" id="login-mode">Демонстрационный аккаунт</p><form id="login-form"><label>Логин<input name="username" autocomplete="username" value="demo" required></label><label>Пароль<input name="password" type="password" autocomplete="current-password" value="operion-demo" required></label><button type="submit" class="primary">Войти</button><button type="button" id="demo-login" class="secondary">Попробовать демо</button><p id="login-error" role="alert" class="error"></p></form><p class="muted">Используются только вымышленные данные.</p></div></section>
-<aside><div class="brand"><span class="mark">O</span> operion<span class="version"> / 02</span></div><p class="section-label">ПРОСТРАНСТВО</p><nav id="nav"><button data-page="overview" class="active">Обзор</button><button data-page="inventory">Склад и прогноз</button><button data-page="tickets">Заявки</button><button data-page="quality">Контроль качества</button><button data-page="knowledge">База знаний</button><button data-page="evaluation">Оценка ИИ</button><button data-page="audit">Журнал действий</button></nav><div class="aside-bottom"><a id="api-docs" href="/docs">Документация API ↗</a><a href="https://github.com/veronickabyckowa-afk/operion">Исходный код ↗</a><button id="logout" class="secondary">Выйти</button><span>Демонстрационные данные</span></div></aside>
-<main><header><div>ПРОСТРАНСТВО / <span id="breadcrumb">Обзор</span></div><span class="status"><i></i> <span id="mode-label">ЛОКАЛЬНЫЙ СЕРВЕР</span></span></header><div id="notice" role="status" aria-live="polite"></div><section id="view" aria-live="polite"></section><footer>OPERION · Портфолио · Синтетические данные</footer></main><script src="app.js" type="module"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f0ebdf">
+  <title>Operion — оперативный журнал</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="signed-out">
+  <section id="login" class="login" aria-label="Вход в систему">
+    <div class="login-plate">
+      <div class="plate-top"><span>OPERION / 03</span><span>ПРИБОРНАЯ СЕРИЯ<br>ОПЕРАЦИОННЫЕ СИСТЕМЫ</span></div>
+      <div class="plate-content">
+        <p class="plate-kicker">Технический журнал предприятия</p>
+        <p class="plate-title" aria-hidden="true">Оперативный<br>контроль<span>.</span></p>
+        <svg class="plate-drawing" viewBox="0 0 560 330" role="img" aria-label="Условный чертёж измерительного прибора">
+          <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#d2ccbe" stroke-width=".6"/></pattern></defs>
+          <rect x="0" y="0" width="560" height="330" fill="url(#grid)"/>
+          <g fill="none" stroke="#272822">
+            <circle cx="275" cy="164" r="117" stroke-width="1.5"/><circle cx="275" cy="164" r="101" stroke-width=".7"/><circle cx="275" cy="164" r="84" stroke-width=".5" stroke-dasharray="3 4"/>
+            <path d="M155 164H395M275 44V284" stroke-dasharray="6 4" stroke-width=".8"/>
+            <path d="M194 245A115 115 0 1 1 356 245" stroke-width="5" stroke-dasharray="1 8"/>
+            <path d="M275 164L334 91" stroke="#b83c22" stroke-width="5"/><circle cx="275" cy="164" r="8" fill="#272822"/>
+            <path d="M392 98H465V67H528M157 219H85V254H22M275 281V309H408" stroke-width=".9"/>
+            <path d="M158 36H392M158 29V43M392 29V43" stroke-width=".8"/>
+          </g>
+          <g font-family="monospace" font-size="11" fill="#4d4d45"><text x="246" y="29">Ø 234</text><text x="467" y="57">A / 01</text><text x="22" y="269">КОНТУР</text><text x="416" y="313">СХ. 03</text><text x="265" y="205" font-size="13">%</text></g>
+        </svg>
+      </div>
+      <div class="plate-bottom"><span>01 / 07 РАЗДЕЛОВ</span><span>СХЕМА УСЛОВНАЯ</span><span>ПОРТФОЛИО / 2026</span></div>
+    </div>
+    <div class="login-box">
+      <div class="login-index"><span>ЛИСТ 00</span><span>ДОСТУП</span></div>
+      <h1>Вход в<br>журнал</h1>
+      <p class="muted" id="login-mode">Демонстрационный аккаунт</p>
+      <form id="login-form">
+        <label>Логин<input name="username" autocomplete="username" value="demo" required></label>
+        <label>Пароль<input name="password" type="password" autocomplete="current-password" value="operion-demo" required></label>
+        <button type="submit" class="primary">Войти <span aria-hidden="true">→</span></button>
+        <button type="button" id="demo-login" class="secondary">Попробовать демо <span aria-hidden="true">↗</span></button>
+        <p id="login-error" role="alert" class="error"></p>
+      </form>
+      <p class="login-note">В журнале используются вымышленные данные. Демоверсия не содержит информации реальных предприятий.</p>
+      <a class="login-source" href="https://github.com/veronickabyckowa-afk/operion">Исходный код и документация ↗</a>
+    </div>
+  </section>
+  <div class="masthead">
+    <div class="mast-top">
+      <a class="brand" href="#" data-go="overview" aria-label="Operion — обзор"><span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 4V36M4 20H36M20 20L30 9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg></span>OPERION<span class="brand-slash">/</span><span class="edition">Оперативный<br>журнал</span></a>
+      <div class="mast-meta"><span class="status"><i></i><span id="mode-label">ЛОКАЛЬНЫЙ СЕРВЕР</span></span><a id="api-docs" href="/docs">API ↗</a><a href="https://github.com/veronickabyckowa-afk/operion">Код ↗</a><button id="logout" class="secondary">Выйти ↗</button></div>
+    </div>
+    <nav id="nav" aria-label="Разделы журнала">
+      <button data-page="overview" class="active" aria-current="page"><small>01</small><span>Обзор</span></button>
+      <button data-page="inventory"><small>02</small><span>Склад / прогноз</span></button>
+      <button data-page="tickets"><small>03</small><span>Заявки</span></button>
+      <button data-page="quality"><small>04</small><span>Контроль качества</span></button>
+      <button data-page="knowledge"><small>05</small><span>База знаний</span></button>
+      <button data-page="evaluation"><small>06</small><span>Оценка ИИ</span></button>
+      <button data-page="audit"><small>07</small><span>Журнал действий</span></button>
+    </nav>
+  </div>
+  <main>
+    <div class="sheet-meta"><span>РЕЕСТР / <span id="breadcrumb">Обзор</span></span><span>СИНТЕТИЧЕСКИЕ ДАННЫЕ / РЕД. 03</span></div>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <section id="view" aria-live="polite"></section>
+    <footer><span>OPERION / ОПЕРАЦИОННЫЕ СИСТЕМЫ</span><span>ДЕМОНСТРАЦИОННЫЙ ПРОЕКТ</span></footer>
+  </main>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

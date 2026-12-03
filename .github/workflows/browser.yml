@@ -1,0 +1,23 @@
+name: Browser smoke test
+on: [push, pull_request]
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Prepare browser demo
+        run: |
+          mkdir -p _site
+          cp web/* _site/
+          printf 'export const browserDemo = true;\n' > _site/mode.js
+      - run: node tests/browser-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-previews
+          path: previews/
