@@ -9,3 +9,5 @@ body.signed-out{display:block}body.signed-out>aside,body.signed-out>main{display
 .login-box .secondary{color:var(--accent)}.aside-bottom button{text-align:left}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #ad8e51;outline-offset:2px}
 button:disabled{opacity:.55;cursor:wait}
+
+@media(max-width:650px){.aside-bottom{display:flex;flex-wrap:wrap;align-items:center;margin-top:10px}.aside-bottom span{display:none}.aside-bottom button{padding:5px 10px}}
